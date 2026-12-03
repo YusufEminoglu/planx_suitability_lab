@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.7.11] - 2026-12-03
 
 - Constraint Impact Audit no longer crashes with two or more constraint rasters: their datasets are kept open while their bands are read.
 
