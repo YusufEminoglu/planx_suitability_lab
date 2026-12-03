@@ -112,6 +112,7 @@ class ConstraintImpactAuditAlgorithm(QgsProcessingAlgorithm):
         gt = ds_s.GetGeoTransform()
         pixel_area = abs(float(gt[1] * gt[5])) if gt else 1.0
 
+        c_datasets = []  # keep every dataset open: a band dies with its dataset
         c_bands = []
         c_nodata = []
         c_names = []
@@ -121,6 +122,7 @@ class ConstraintImpactAuditAlgorithm(QgsProcessingAlgorithm):
                 raise QgsProcessingException(f"Cannot open constraint raster: {c.name()}")
             if ds.RasterXSize != xsize or ds.RasterYSize != ysize:
                 raise QgsProcessingException("All constraints must match suitability raster dimensions.")
+            c_datasets.append(ds)
             b = ds.GetRasterBand(1)
             c_bands.append(b)
             c_nodata.append(b.GetNoDataValue())

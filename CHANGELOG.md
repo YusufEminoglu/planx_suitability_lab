@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Constraint Impact Audit no longer crashes with two or more constraint rasters: their datasets are kept open while their bands are read.
+
 ## [1.7.10] - 2026-11-13
 
 - Source code and issue tracker links (repository, tracker) now point to the public GitLab repository: https://gitlab.com/geophilo1/planx_suitability_lab
